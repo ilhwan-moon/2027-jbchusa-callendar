@@ -252,7 +252,9 @@
     document.title = t('appName') + ' · ' + t('church');
     var mf = document.querySelector('link[rel="manifest"]'), mfHref = Lg === 'ko' ? 'manifest.webmanifest' : 'manifest.' + Lg + '.webmanifest';
     if (mf && mf.getAttribute('href') !== mfHref) mf.setAttribute('href', mfHref);
-    // 홈 화면 이름은 언어와 상관없이 짧은 영어 이름 (manifest 의 short_name 과 같게)
+    // 홈 화면 이름: 언어별로 달력 뜻이 보이게 (manifest 의 short_name 과 같게)
+    var hn = { ko: 'JBCH 달력', en: 'JBCH Cal', es: 'Calendario', zh: 'JBCH 日历' }[Lg] || 'JBCH 달력';
+    var at = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (at) at.setAttribute('content', hn);
     document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-ico]').forEach(function (el) { el.innerHTML = ICONS[el.getAttribute('data-ico')] || ''; el.setAttribute('aria-hidden', 'true'); });
     document.querySelectorAll('#langSeg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === Lg)); });
