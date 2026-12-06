@@ -109,7 +109,9 @@ window.CAL_DATA = {
   // 시간은 교회 현지 시간으로 표시 (기본 미국 서부. 다르면 tz: 'America/Denver' 처럼 넣음)
   CHURCH_API: '',
   CHURCHES: [
-    { id: 'la-central', name: 'LA Central', color: '#1f8a70', calendar: '' },
+    { id: 'la-central', name: 'LA Central', color: '#1f8a70', calendar: 'laccc0691@gmail.com',
+      // LA 중앙교회 공개 구글 캘린더 → scripts/church_ics.py(GitHub Actions)가 church/la-central-<연도>.json 으로 만들어 둠
+      ical: 'laccc0691@gmail.com', api: 'church/la-central-' + 2027 + '.json' },
     { id: 'la', name: 'LA', color: '#2f6fd0', calendar: '' },
     { id: 'la-corona', name: 'LA Corona', color: '#d9822b', calendar: '' },
     { id: 'san-francisco', name: 'San Francisco', color: '#b0417a', calendar: '' },

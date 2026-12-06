@@ -32,6 +32,7 @@
   1. `apps-script/ChurchCalendar.gs`를 Apps Script에 붙여넣고 `CALENDARS`에 교회별 구글 캘린더 ID를 넣습니다.
   2. 웹 앱으로 배포(실행: 나, 액세스: 모든 사용자)한 뒤 URL을 `data.js`의 `CHURCH_API`에 넣습니다.
   3. (선택) 교회의 `calendar`에 캘린더 ID를 넣으면 「내 구글 캘린더에서 구독하기」 버튼이 생깁니다.
+- 서버 없이 연결(지금 **LA Central**): 교회의 `ical`에 공개 구글 캘린더 ID를 넣으면 GitHub Actions(`.github/workflows/church.yml`, 3시간마다)가 `scripts/church_ics.py`로 `church/<id>-<연도>.json`을 만들고, `api`가 그 파일을 가리킵니다.
 - 캘린더 ID가 비어 있는 교회는 「⏳ 곧 준비됩니다」 안내가 나옵니다.
 
 ## 행사 고치기
