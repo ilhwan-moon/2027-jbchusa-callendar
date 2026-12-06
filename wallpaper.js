@@ -186,7 +186,8 @@
 
   /* ── 휴대폰 ── */
   function phone(ctx, W, H, o, M, info, logo, bgImg) {
-    var S = W / 1179, L = o.lang;
+    // 휴대폰 기준(1179×2556) 크기. 태블릿처럼 덜 길쭉한 화면은 높이에 맞춰 줄이고 카드는 가운데로
+    var S = Math.min(W / 1179, H / 2556), L = o.lang;
     if (bgImg) {
       if (o.bg === 'art') blurCover(ctx, bgImg, 0, 0, W, H, info.focus, .5);
       else if (o.bg === 'artSharp') cover(ctx, bgImg, 0, 0, W, H, o.fx != null ? o.fx : info.focus, o.fy != null ? o.fy : .5, o.z);
@@ -202,12 +203,12 @@
     }
     // 안전 영역: 위 0~35% 시계·위젯, 아래 86%~ 독/버튼
     var top = H * .355, bottom = H * .855;
-    var cardX = W * .06, cardW = W * .88, pad = 44 * S;
+    var cardW = Math.min(W * .88, 1038 * S), cardX = (W - cardW) / 2, pad = 44 * S, vW = Math.min(W * .84, 990 * S);
     var lines = o.events ? evLines(M, L) : [];
     var verseLines = [], vSize = 40 * S;
     ctx.font = '500 ' + vSize + 'px ' + SANS;
-    if (o.verse) verseLines = wrap(ctx, info.verse[L], W * .84);
-    while (verseLines.length > 4 && vSize > 30 * S) { vSize -= 2 * S; ctx.font = '500 ' + vSize + 'px ' + SANS; verseLines = wrap(ctx, info.verse[L], W * .84); }
+    if (o.verse) verseLines = wrap(ctx, info.verse[L], vW);
+    while (verseLines.length > 4 && vSize > 30 * S) { vSize -= 2 * S; ctx.font = '500 ' + vSize + 'px ' + SANS; verseLines = wrap(ctx, info.verse[L], vW); }
     var verseH = o.verse ? verseLines.length * vSize * 1.45 + 46 * S + 30 * S : 0;
     var ch = 92 * S;
     var head = 150 * S;

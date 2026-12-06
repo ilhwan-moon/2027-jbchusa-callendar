@@ -351,6 +351,9 @@ html[data-size="3"] .ym-g { font-size: .66rem; }
 .wall-preview { display: grid; justify-items: center; gap: 6px; }
 .frame { position: relative; width: 100%; background: #222; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .frame.phone { max-width: 290px; border-radius: 34px; border: 8px solid #111; aspect-ratio: 1179 / 2556; }
+.frame.phone.tablet { max-width: 360px; border-radius: 22px; border-width: 10px; }
+.frame.tablet .safe-clock { top: 8%; }
+.frame.tablet .safe-dock { left: 18%; right: 18%; bottom: 2%; height: 6%; }
 .frame.desk { max-width: 560px; border-radius: 10px; border: 8px solid #222; border-bottom-width: 14px; aspect-ratio: 16 / 9; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-touch-callout: default; }
 .safe { position: absolute; inset: 0; pointer-events: none; }

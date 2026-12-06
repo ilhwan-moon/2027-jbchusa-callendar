@@ -17,14 +17,16 @@
       wallTitle: '배경화면 만들기', wallLead: '{m}의 달력과 말씀으로 휴대폰·컴퓨터 배경화면을 만들어 드립니다. 웹사이트가 배경화면을 직접 바꿀 수는 없어서, <b>이미지를 저장한 뒤 아래 방법대로 설정</b>하시면 됩니다.',
       wallLeadArt: '달력 없이 <b>그림만</b> 휴대폰·컴퓨터 화면 크기에 맞춰 드립니다. 저장한 뒤 아래 방법대로 배경화면으로 설정하세요.', posTitle: '그림 위치 조정', posHint: '미리보기 그림을 손가락(마우스)으로 끌어서 옮길 수도 있어요.', posX: '좌우', posY: '위아래', posZ: '확대', posReset: '처음대로', posYHint: '「확대」를 키우면 위아래로도 움직일 수 있어요. 아래쪽 글씨를 화면 밖으로 밀어낼 수 있습니다.', whichMonth: '어느 달 배경화면', noUpcoming: '남은 행사가 없습니다.', kind: '만들 종류', kindCal: '달력 + 그림', kindArt: '그림만', picture: '그림', picMonth: '이달의 그림', picCover: '표지', picBack: '뒤표지 (별하늘)', fitFill: '화면 가득', fitWhole: '그림 전체 (잘림 없이)', device: '기기', size: '화면 크기', background: '배경', include: '넣을 내용', optVerse: '이달의 말씀', optEvents: '행사 표시', optLogo: '선교회 로고',
       bgArt: '이달의 그림', bgSharp: '그림 선명하게', bgStars: '별하늘', bgColor: '단색 테마',
-      devIphone: '아이폰', devAndroid: '안드로이드', devWin: '윈도우 PC', devMac: '맥',
+      devIphone: '아이폰', devAndroid: '갤럭시·안드로이드', devIpad: '아이패드', devTab: '갤럭시 탭', devWin: '윈도우 PC', devMac: '맥',
       saveShare: '사진에 저장하기', download: '이미지 내려받기', making: '만드는 중…', showSafe: '시계·독 자리 보기',
       saveHintPhone: '저장 창이 뜨면 <b>「이미지 저장」</b>을 누르세요. 안 되면 위 그림을 <b>길게 눌러</b> 「사진 앱에 저장」을 누르세요.',
       saveHintPc: '받은 파일은 「다운로드」 폴더에 저장됩니다.',
       saved: '저장했어요', guideTitle: '{d} 배경화면 설정 방법',
       guide: {
         iphone: ['<b>사진</b> 앱을 열고 방금 저장한 달력 그림을 누르세요', '왼쪽 아래 <b>공유</b> {share} 버튼을 누르세요', '목록을 올려 <b>「배경화면으로 사용」</b>을 누르세요', '위치를 맞추고 오른쪽 위 <b>「추가」</b> → <b>「배경화면 쌍으로 설정」</b>을 누르면 끝!'],
+        ipad: ['<b>사진</b> 앱을 열고 방금 저장한 달력 그림을 누르세요', '위쪽 <b>공유</b> {share} 버튼을 누르세요', '목록을 올려 <b>「배경화면으로 사용」</b>을 누르세요', '위치를 맞추고 오른쪽 위 <b>「추가」</b> → <b>「배경화면 쌍으로 설정」</b>을 누르면 끝!'],
         android: ['<b>갤러리</b>(또는 구글 포토) 앱에서 달력 그림을 여세요', '오른쪽 위(또는 아래) <b>⋮</b> 를 누르세요', '<b>「배경화면으로 설정」</b>을 누르세요 (구글 포토: 「다음으로 사용」 → 배경화면)', '<b>잠금화면 / 홈 화면 / 둘 다</b> 중 고르고 <b>「완료」</b>'],
+        tab: ['<b>갤러리</b>(또는 구글 포토) 앱에서 달력 그림을 여세요', '오른쪽 위(또는 아래) <b>⋮</b> 를 누르세요', '<b>「배경화면으로 설정」</b>을 누르세요 (구글 포토: 「다음으로 사용」 → 배경화면)', '<b>잠금화면 / 홈 화면 / 둘 다</b> 중 고르고 <b>「완료」</b>'],
         win: ['<b>다운로드</b> 폴더에서 받은 그림을 찾으세요', '그림을 <b>마우스 오른쪽 버튼</b>으로 누르세요', '<b>「바탕 화면 배경으로 설정」</b>을 누르면 끝!', '또는 설정 → 개인 설정 → 배경 → <b>「사진 찾아보기」</b>'],
         mac: ['<b>시스템 설정</b> {apple} → <b>배경화면</b>으로 가세요', '<b>「사진 추가…」</b> 또는 「폴더 추가…」를 누르세요', '<b>다운로드</b> 폴더의 달력 그림을 고르세요', '사파리라면 위 미리보기를 <b>오른쪽 클릭 → 「이미지를 데스크탑 사진으로 사용」</b>도 됩니다'],
       },
@@ -50,14 +52,16 @@
       wallTitle: 'Make a wallpaper', wallLead: 'Create a phone or computer wallpaper with the {m} calendar and verse. A website can’t change your wallpaper directly, so <b>save the image, then set it</b> as shown below.',
       wallLeadArt: 'Get <b>just the artwork</b>, sized for your phone or computer. Save it, then set it as your wallpaper as shown below.', posTitle: 'Adjust position', posHint: 'You can also drag the preview with your finger (or mouse).', posX: 'Left/Right', posY: 'Up/Down', posZ: 'Zoom', posReset: 'Reset', posYHint: 'Increase “Zoom” to move up and down too — you can push the text at the bottom off the screen.', whichMonth: 'Which month', noUpcoming: 'No more events this year.', kind: 'Type', kindCal: 'Calendar + art', kindArt: 'Art only', picture: 'Picture', picMonth: 'Monthly art', picCover: 'Cover', picBack: 'Back cover (stars)', fitFill: 'Fill screen', fitWhole: 'Whole picture (no crop)', device: 'Device', size: 'Screen size', background: 'Background', include: 'Include', optVerse: 'Verse of the month', optEvents: 'Mark events', optLogo: 'Mission logo',
       bgArt: 'Monthly art', bgSharp: 'Sharp art', bgStars: 'Starry sky', bgColor: 'Color theme',
-      devIphone: 'iPhone', devAndroid: 'Android', devWin: 'Windows PC', devMac: 'Mac',
+      devIphone: 'iPhone', devAndroid: 'Galaxy·Android', devIpad: 'iPad', devTab: 'Galaxy Tab', devWin: 'Windows PC', devMac: 'Mac',
       saveShare: 'Save to Photos', download: 'Download image', making: 'Making…', showSafe: 'Show clock & dock areas',
       saveHintPhone: 'When the share sheet opens, tap <b>“Save Image”</b>. Or <b>press and hold</b> the picture above and choose “Save to Photos”.',
       saveHintPc: 'The file is saved to your Downloads folder.',
       saved: 'Saved', guideTitle: 'How to set it on {d}',
       guide: {
         iphone: ['Open the <b>Photos</b> app and tap the calendar picture', 'Tap <b>Share</b> {share} at the bottom left', 'Scroll and tap <b>“Use as Wallpaper”</b>', 'Adjust, tap <b>“Add”</b> → <b>“Set as Wallpaper Pair”</b>. Done!'],
+        ipad: ['Open the <b>Photos</b> app and tap the calendar picture', 'Tap <b>Share</b> {share} at the top', 'Scroll and tap <b>“Use as Wallpaper”</b>', 'Adjust, tap <b>“Add”</b> → <b>“Set as Wallpaper Pair”</b>. Done!'],
         android: ['Open the picture in <b>Gallery</b> (or Google Photos)', 'Tap <b>⋮</b> at the top (or bottom) right', 'Tap <b>“Set as wallpaper”</b> (Google Photos: “Use as” → Wallpaper)', 'Choose <b>Lock screen / Home screen / Both</b> and tap <b>Done</b>'],
+        tab: ['Open the picture in <b>Gallery</b> (or Google Photos)', 'Tap <b>⋮</b> at the top (or bottom) right', 'Tap <b>“Set as wallpaper”</b> (Google Photos: “Use as” → Wallpaper)', 'Choose <b>Lock screen / Home screen / Both</b> and tap <b>Done</b>'],
         win: ['Find the picture in your <b>Downloads</b> folder', '<b>Right-click</b> the picture', 'Choose <b>“Set as desktop background”</b>. Done!', 'Or Settings → Personalization → Background → <b>“Browse photos”</b>'],
         mac: ['Open <b>System Settings</b> {apple} → <b>Wallpaper</b>', 'Click <b>“Add Photo…”</b> or “Add Folder…”', 'Choose the calendar picture in <b>Downloads</b>', 'In Safari you can also <b>right-click the preview → “Use Image as Desktop Picture”</b>'],
       },
@@ -83,14 +87,16 @@
       wallTitle: 'Crear fondo de pantalla', wallLead: 'Cree un fondo para su teléfono o computadora con el calendario y el versículo de {m}. Una página web no puede cambiar el fondo directamente: <b>guarde la imagen y luego configúrela</b> como se indica abajo.',
       wallLeadArt: 'Obtenga <b>solo el arte</b>, del tamaño de su teléfono o computadora. Guárdelo y póngalo como fondo como se indica abajo.', posTitle: 'Ajustar posición', posHint: 'También puede arrastrar la vista previa con el dedo (o el ratón).', posX: 'Izq./Der.', posY: 'Arriba/Abajo', posZ: 'Zoom', posReset: 'Restablecer', posYHint: 'Aumente el «Zoom» para moverla también arriba y abajo; así puede sacar de la pantalla el texto de abajo.', whichMonth: '¿Qué mes?', noUpcoming: 'No quedan eventos este año.', kind: 'Tipo', kindCal: 'Calendario + arte', kindArt: 'Solo el arte', picture: 'Imagen', picMonth: 'Arte del mes', picCover: 'Portada', picBack: 'Contraportada (estrellas)', fitFill: 'Llenar pantalla', fitWhole: 'Imagen completa (sin recortar)', device: 'Dispositivo', size: 'Tamaño de pantalla', background: 'Fondo', include: 'Incluir', optVerse: 'Versículo del mes', optEvents: 'Marcar eventos', optLogo: 'Logo de la misión',
       bgArt: 'Arte del mes', bgSharp: 'Arte nítido', bgStars: 'Cielo estrellado', bgColor: 'Color del mes',
-      devIphone: 'iPhone', devAndroid: 'Android', devWin: 'PC Windows', devMac: 'Mac',
+      devIphone: 'iPhone', devAndroid: 'Galaxy·Android', devIpad: 'iPad', devTab: 'Galaxy Tab', devWin: 'PC Windows', devMac: 'Mac',
       saveShare: 'Guardar en Fotos', download: 'Descargar imagen', making: 'Creando…', showSafe: 'Ver zonas del reloj y dock',
       saveHintPhone: 'Cuando se abra el menú, toque <b>«Guardar imagen»</b>. O <b>mantenga presionada</b> la imagen y elija «Guardar en Fotos».',
       saveHintPc: 'El archivo se guarda en la carpeta Descargas.',
       saved: 'Guardado', guideTitle: 'Cómo ponerlo en {d}',
       guide: {
         iphone: ['Abra la app <b>Fotos</b> y toque la imagen del calendario', 'Toque <b>Compartir</b> {share} abajo a la izquierda', 'Deslice y toque <b>«Usar como fondo de pantalla»</b>', 'Ajuste, toque <b>«Añadir»</b> → <b>«Definir como par de fondos»</b>. ¡Listo!'],
+        ipad: ['Abra la app <b>Fotos</b> y toque la imagen del calendario', 'Toque <b>Compartir</b> {share} arriba', 'Deslice y toque <b>«Usar como fondo de pantalla»</b>', 'Ajuste, toque <b>«Añadir»</b> → <b>«Definir como par de fondos»</b>. ¡Listo!'],
         android: ['Abra la imagen en <b>Galería</b> (o Google Fotos)', 'Toque <b>⋮</b> arriba (o abajo) a la derecha', 'Toque <b>«Establecer como fondo de pantalla»</b> (Google Fotos: «Usar como» → Fondo)', 'Elija <b>Bloqueo / Inicio / Ambas</b> y toque <b>Listo</b>'],
+        tab: ['Abra la imagen en <b>Galería</b> (o Google Fotos)', 'Toque <b>⋮</b> arriba (o abajo) a la derecha', 'Toque <b>«Establecer como fondo de pantalla»</b> (Google Fotos: «Usar como» → Fondo)', 'Elija <b>Bloqueo / Inicio / Ambas</b> y toque <b>Listo</b>'],
         win: ['Busque la imagen en la carpeta <b>Descargas</b>', 'Haga <b>clic derecho</b> en la imagen', 'Elija <b>«Establecer como fondo de escritorio»</b>. ¡Listo!', 'O Configuración → Personalización → Fondo → <b>«Examinar fotos»</b>'],
         mac: ['Abra <b>Configuración del Sistema</b> {apple} → <b>Fondo de pantalla</b>', 'Haga clic en <b>«Añadir foto…»</b> o «Añadir carpeta…»', 'Elija la imagen del calendario en <b>Descargas</b>', 'En Safari también puede hacer <b>clic derecho en la vista previa → «Usar imagen como fondo de escritorio»</b>'],
       },
@@ -116,14 +122,16 @@
       wallTitle: '制作壁纸', wallLead: '用{m}的日历和经文为手机或电脑制作壁纸。网页无法直接更换壁纸，请<b>先保存图片，再按下面的方法设置</b>。',
       wallLeadArt: '不带日历，<b>只保存图画</b>，按手机或电脑的屏幕大小制作。保存后按下面的方法设为壁纸。', posTitle: '调整图片位置', posHint: '也可以用手指（或鼠标）拖动预览图。', posX: '左右', posY: '上下', posZ: '放大', posReset: '还原', posYHint: '放大后也可以上下移动，可以把下方的文字移到屏幕外。', whichMonth: '哪个月的壁纸', noUpcoming: '今年已没有其他活动。', kind: '制作类型', kindCal: '日历 + 图画', kindArt: '只要图画', picture: '图画', picMonth: '本月图画', picCover: '封面', picBack: '封底（星空）', fitFill: '铺满屏幕', fitWhole: '完整图画（不裁切）', device: '设备', size: '屏幕大小', background: '背景', include: '包含内容', optVerse: '本月经文', optEvents: '标示活动', optLogo: '宣教会标志',
       bgArt: '本月图画', bgSharp: '清晰图画', bgStars: '星空', bgColor: '单色主题',
-      devIphone: 'iPhone', devAndroid: '安卓', devWin: 'Windows 电脑', devMac: 'Mac',
+      devIphone: 'iPhone', devAndroid: '三星·安卓', devIpad: 'iPad', devTab: '三星平板', devWin: 'Windows 电脑', devMac: 'Mac',
       saveShare: '存储到照片', download: '下载图片', making: '制作中…', showSafe: '显示时钟和程序坞位置',
       saveHintPhone: '出现共享菜单时，请点<b>「存储图像」</b>。若不行，请<b>长按</b>上面的图片，选择「存储到照片」。',
       saveHintPc: '文件会保存在「下载」文件夹。',
       saved: '已保存', guideTitle: '在{d}上设置壁纸的方法',
       guide: {
         iphone: ['打开<b>照片</b> App，点刚才保存的日历图片', '点左下角的<b>共享</b> {share} 按钮', '向上滑动，点<b>「用作墙纸」</b>', '调整位置后点右上角<b>「添加」</b> → <b>「设为墙纸组合」</b>即可！'],
+        ipad: ['打开<b>照片</b> App，点刚才保存的日历图片', '点上方的<b>共享</b> {share} 按钮', '向上滑动，点<b>「用作墙纸」</b>', '调整位置后点右上角<b>「添加」</b> → <b>「设为墙纸组合」</b>即可！'],
         android: ['在<b>相册</b>（或 Google 相册）中打开日历图片', '点右上角（或下方）的<b>⋮</b>', '点<b>「设为壁纸」</b>（Google 相册：「用作」→ 壁纸）', '选择<b>锁定屏幕 / 主屏幕 / 两者</b>，再点<b>「完成」</b>'],
+        tab: ['在<b>相册</b>（或 Google 相册）中打开日历图片', '点右上角（或下方）的<b>⋮</b>', '点<b>「设为壁纸」</b>（Google 相册：「用作」→ 壁纸）', '选择<b>锁定屏幕 / 主屏幕 / 两者</b>，再点<b>「完成」</b>'],
         win: ['在<b>下载</b>文件夹中找到图片', '用<b>鼠标右键</b>点图片', '选择<b>「设置为桌面背景」</b>即可！', '或：设置 → 个性化 → 背景 → <b>「浏览照片」</b>'],
         mac: ['打开<b>系统设置</b> {apple} → <b>墙纸</b>', '点<b>「添加照片…」</b>或「添加文件夹…」', '在<b>下载</b>文件夹中选择日历图片', '如果用 Safari，也可以<b>右键点预览图 → 「将图像用作桌面图片」</b>'],
       },
@@ -153,6 +161,7 @@
     iphone: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.3 5.3h3.4M10.5 18.8h3"/></svg>',
     android: '<svg viewBox="0 0 24 24"><path d="M5.5 15.5a6.5 6.5 0 0 1 13 0z"/><path d="M8.2 6.2l1.6 2.6M15.8 6.2l-1.6 2.6"/><circle cx="9.5" cy="12.8" r=".7" fill="currentColor"/><circle cx="14.5" cy="12.8" r=".7" fill="currentColor"/><path d="M6 18.8h12"/></svg>',
     windows: '<svg viewBox="0 0 24 24"><path d="M3.5 5.8l7-1V11h-7zM12.5 4.6l8-1.2V11h-8zM3.5 13h7v6.2l-7-1zM12.5 13h8v7.6l-8-1.2z"/></svg>',
+    tablet: '<svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.4"/><path d="M10.5 18.7h3"/></svg>',
     laptop: '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10.5" rx="1.6"/><path d="M2.5 18.8h19"/></svg>',
     mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7.2l8 6 8-6"/></svg>',
     kindCal: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><rect x="8.3" y="7.5" width="7.4" height="8" rx="1"/><path d="M8.3 10.5h7.4M10.5 6v3M13.5 6v3"/></svg>',
@@ -225,7 +234,7 @@
     month: pm >= 1 && pm <= 12 ? pm : defaultMonth(),
     day: null,
     church: pickChurch(),
-    dev: store('cal_dev') || (isIOS ? 'iphone' : isAndroid ? 'android' : isMac ? 'mac' : 'win'),
+    dev: store('cal_dev') || (isIOS ? (/iPhone|iPod/.test(UA) ? 'iphone' : 'ipad') : isAndroid ? (/Mobile/.test(UA) ? 'android' : 'tab') : isMac ? 'mac' : 'win'),
     bg: store('cal_bg') || 'art',
     kind: store('cal_kind') || 'cal',
     pic: store('cal_pic') || 'month',
@@ -486,6 +495,9 @@
   var DEVICES = {
     iphone: [['1179x2556', 'iPhone 14·15·16'], ['1290x2796', 'iPhone Plus·Pro Max'], ['1206x2622', 'iPhone 16 Pro'], ['1320x2868', 'iPhone 16 Pro Max'], ['1170x2532', 'iPhone 12·13']],
     android: [['1080x2400', 'Galaxy S·A · Pixel'], ['1440x3120', 'Galaxy Ultra'], ['1080x2340', 'Galaxy A·Pixel']],
+    // 태블릿은 세로 크기 (가로로 돌려도 기기가 알아서 맞춰 보여 줌)
+    ipad: [['1640x2360', 'iPad · iPad Air 11"'], ['1668x2420', 'iPad Pro 11"'], ['2048x2732', 'iPad Air 13"'], ['2064x2752', 'iPad Pro 13"'], ['1488x2266', 'iPad mini']],
+    tab: [['1600x2560', 'Galaxy Tab S9·S10'], ['1752x2800', 'Galaxy Tab S9+·S10+'], ['1848x2960', 'Galaxy Tab Ultra'], ['1200x1920', 'Galaxy Tab A9+']],
     win: [['1920x1080', 'Full HD'], ['2560x1440', 'QHD'], ['3840x2160', '4K']],
     mac: [['2880x1800', 'MacBook Pro 15"'], ['2560x1664', 'MacBook Air 13"'], ['3024x1964', 'MacBook Pro 14"'], ['5120x2880', 'iMac 5K']],
   };
@@ -495,7 +507,7 @@
     if (!list.some(function (x) { return x[0] === wall.size; })) {
       // 휴대폰이면 실제 화면 크기와 가장 가까운 것을 고름
       var best = list[0][0];
-      if ((state.dev === 'iphone' && isIOS) || (state.dev === 'android' && isAndroid)) {
+      if (((state.dev === 'iphone' || state.dev === 'ipad') && isIOS) || ((state.dev === 'android' || state.dev === 'tab') && isAndroid)) {
         var pw = Math.round(screen.width * (window.devicePixelRatio || 1)), ph = Math.round(screen.height * (window.devicePixelRatio || 1));
         var sw = Math.min(pw, ph), sh = Math.max(pw, ph), bd = 1e9;
         list.forEach(function (x) { var p = x[0].split('x'), d = Math.abs(p[0] - sw) + Math.abs(p[1] - sh); if (d < bd) { bd = d; best = x[0]; } });
@@ -507,7 +519,7 @@
   function renderWallControls() {
     var Lg = L();
     $('wallLead').innerHTML = state.kind === 'art' ? Lg.wallLeadArt : fmt(Lg.wallLead, { m: esc(Lg.monthName(state.month)) });
-    var phoneDev = state.dev === 'iphone' || state.dev === 'android';
+    var phoneDev = isPhoneDev();
     var mm = pad(state.month), cc = D.MONTHS[state.month - 1].c;
     function tile(attr, val, label, cur, visual, cls) {
       return '<button type="button" class="tile' + (cls ? ' ' + cls : '') + '" data-' + attr + '="' + val + '" aria-pressed="' + (cur === val) + '">' + visual + '<span class="tile-l">' + esc(label) + '</span></button>';
@@ -516,7 +528,7 @@
     function pic(src, extra, inner) { return '<span class="tile-pic' + (extra ? ' ' + extra : '') + '"><img src="' + src + '" alt="" width="66" height="66" loading="lazy">' + (inner || '') + '</span>'; }
     var card = '<i class="mini-card" aria-hidden="true"></i>';
     $('kindSeg').innerHTML = tile('kind', 'cal', t('kindCal'), state.kind, ic('kindCal'), 'big') + tile('kind', 'art', t('kindArt'), state.kind, ic('kindArt'), 'big');
-    $('devSeg').innerHTML = [['iphone', 'devIphone', 'iphone'], ['android', 'devAndroid', 'android'], ['win', 'devWin', 'windows'], ['mac', 'devMac', 'laptop']].map(function (d) { return tile('dev', d[0], t(d[1]), state.dev, ic(d[2])); }).join('');
+    $('devSeg').innerHTML = [['iphone', 'devIphone', 'iphone'], ['android', 'devAndroid', 'android'], ['ipad', 'devIpad', 'tablet'], ['tab', 'devTab', 'tablet'], ['win', 'devWin', 'windows'], ['mac', 'devMac', 'laptop']].map(function (d) { return tile('dev', d[0], t(d[1]), state.dev, ic(d[2])); }).join('');
     $('wallMo').innerHTML = D.MONTHS.map(function (x) {
       var lbl = state.lang === 'ko' ? x.m + '월' : state.lang === 'zh' ? x.m + '月' : (state.lang === 'en' ? MONTH_EN[x.m - 1] : MONTH_ES[x.m - 1]).slice(0, 3);
       return '<button type="button" class="mo" role="tab" data-m="' + x.m + '" aria-selected="' + (x.m === state.month) + '" aria-label="' + esc(Lg.monthTitle(x.m) + ' · ' + x.fig[state.lang]) + '" style="--c:' + x.c.acc + '"><span class="mo-pic"><img src="img/th-' + pad(x.m) + '.jpg" alt="" width="66" height="66" loading="lazy"></span><span class="mo-l">' + esc(lbl.charAt(0).toUpperCase() + lbl.slice(1)) + '</span></button>';
@@ -538,16 +550,17 @@
     $('sizeSel').innerHTML = DEVICES[state.dev].map(function (x) {
       return '<option value="' + x[0] + '"' + (x[0] === wall.size ? ' selected' : '') + '>' + x[1] + ' (' + x[0].replace('x', '×') + ')</option>';
     }).join('');
-    var phone = state.dev === 'iphone' || state.dev === 'android';
+    var phone = isPhoneDev(), tablet = state.dev === 'ipad' || state.dev === 'tab';
     var canShare = phone && isPhone && !!navigator.share;
     $('saveTxt').textContent = canShare ? t('saveShare') : t('download');
     $('dlBtn').hidden = !canShare;
     $('saveHint').innerHTML = phone && isPhone ? Lg.saveHintPhone : Lg.saveHintPc;
-    $('frame').className = 'frame ' + (phone ? 'phone' : 'desk') + ' dev-' + state.dev;
+    $('frame').className = 'frame ' + (phone ? 'phone' : 'desk') + (tablet ? ' tablet' : '') + ' dev-' + state.dev;
+    var ws = wallSize(); $('frame').style.aspectRatio = tablet ? ws.w + ' / ' + ws.h : '';
     $('safeDate').textContent = Lg.dayTitle(state.month, 1, new Date(Y, state.month - 1, 1).getDay());
-    var devName = t({ iphone: 'devIphone', android: 'devAndroid', win: 'devWin', mac: 'devMac' }[state.dev]);
+    var devName = t({ iphone: 'devIphone', android: 'devAndroid', ipad: 'devIpad', tab: 'devTab', win: 'devWin', mac: 'devMac' }[state.dev]);
     $('guide').innerHTML = '<h3 class="sub2">' + esc(fmt(Lg.guideTitle, { d: devName })) + '</h3><ol class="g-steps">' + Lg.guide[state.dev].map(function (s, i) {
-      return '<li><span class="g-n">' + (i + 1) + '</span><span class="g-t">' + s.replace('{share}', '<span class="ins-ico">' + ICONS.iosShare + '</span>').replace('{apple}', '<span class="ins-ico">' + ICONS.apple + '</span>') + '</span>' + guideArt(state.dev, i) + '</li>';
+      return '<li><span class="g-n">' + (i + 1) + '</span><span class="g-t">' + s.replace('{share}', '<span class="ins-ico">' + ICONS.iosShare + '</span>').replace('{apple}', '<span class="ins-ico">' + ICONS.apple + '</span>') + '</span>' + guideArt({ ipad: 'iphone', tab: 'android' }[state.dev] || state.dev, i) + '</li>';
     }).join('') + '</ol>';
   }
   // (위치 조정 칸 표시는 renderWall 에서)
@@ -585,7 +598,7 @@
   /* ── 그림 위치 조정 (가로 위치·위아래·확대) ── */
   var adjMap = {};
   try { adjMap = JSON.parse(store('cal_adj') || '{}') || {}; } catch (e) { adjMap = {}; }
-  function isPhoneDev() { return state.dev === 'iphone' || state.dev === 'android'; }
+  function isPhoneDev() { return state.dev === 'iphone' || state.dev === 'android' || state.dev === 'ipad' || state.dev === 'tab'; }   // 세로 화면 기기(태블릿 포함)
   function adjustable() { return (state.kind === 'art' && state.fit === 'fill') || (state.kind === 'cal' && state.bg === 'artSharp' && isPhoneDev()); }
   function adjKey() { return (isPhoneDev() ? 'p' : 'd') + '-' + (state.kind === 'art' ? state.pic + (state.pic === 'month' ? state.month : '') : 'm' + state.month); }
   function adjGeom() {
@@ -685,7 +698,7 @@
     toast(t('saved'));
   }
   $('saveBtn').addEventListener('click', function () {
-    var phone = (state.dev === 'iphone' || state.dev === 'android') && isPhone;
+    var phone = isPhoneDev() && isPhone;
     if (phone && wall.file && navigator.canShare && navigator.canShare({ files: [wall.file] })) {
       navigator.share({ files: [wall.file] }).catch(function () {});
       return;
