@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "JBCHUSA 日历",
-  "short_name": "JBCH 日历",
+  "name": "JBCH Calendar",
+  "short_name": "JBCH Calendar",
   "description": "Life Word Mission USA · 2027 Calendar · Wallpapers",
   "start_url": "./?lang=zh&source=home",
   "scope": "./",
