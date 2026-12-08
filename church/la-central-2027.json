@@ -2,7 +2,7 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-06T18:38:31Z",
+"updated": "2026-12-08T04:27:29Z",
 "events": [
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
@@ -82,18 +82,18 @@
 "end": "2027-02-22"
 },
 {
+"title": "San frac ch building enter celemony",
+"location": "",
+"allDay": true,
+"start": "2027-02-22",
+"end": "2027-02-23"
+},
+{
 "title": "pastor retreat(san fran)  // wed-celemony of Ch building)",
 "location": "",
 "allDay": true,
 "start": "2027-02-22",
 "end": "2027-02-27"
-},
-{
-"title": "San frac ch building enter celemony",
-"location": "",
-"allDay": true,
-"start": "2027-02-24",
-"end": "2027-02-25"
 },
 {
 "title": "미주 전체 청년임원수련회",
