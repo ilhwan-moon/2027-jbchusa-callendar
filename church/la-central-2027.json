@@ -2,8 +2,22 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-08T04:27:29Z",
+"updated": "2026-12-09T05:53:14Z",
 "events": [
+{
+"title": "YA-JO",
+"location": "",
+"allDay": true,
+"start": "2027-01-02",
+"end": "2027-01-03"
+},
+{
+"title": "봉사회전체식사",
+"location": "",
+"allDay": true,
+"start": "2027-01-02",
+"end": "2027-01-03"
+},
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
 "location": "",
@@ -12,7 +26,35 @@
 "end": "2027-01-04"
 },
 {
+"title": "SUN-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-03",
+"end": "2027-01-04"
+},
+{
+"title": "BIBLE STUDY",
+"location": "",
+"allDay": true,
+"start": "2027-01-07",
+"end": "2027-01-08"
+},
+{
+"title": "YA-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-09",
+"end": "2027-01-10"
+},
+{
 "title": "Executive Meeting (임원모임)",
+"location": "",
+"allDay": true,
+"start": "2027-01-10",
+"end": "2027-01-11"
+},
+{
+"title": "SUN-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-01-10",
@@ -23,7 +65,7 @@
 "location": "",
 "allDay": true,
 "start": "2027-01-11",
-"end": "2027-01-18"
+"end": "2027-01-16"
 },
 {
 "title": "All Together Fellowship (모두회)",
@@ -33,6 +75,27 @@
 "end": "2027-01-18"
 },
 {
+"title": "SUN-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-17",
+"end": "2027-01-18"
+},
+{
+"title": "BIBLE STUDY",
+"location": "",
+"allDay": true,
+"start": "2027-01-21",
+"end": "2027-01-22"
+},
+{
+"title": "YA-JO",
+"location": "",
+"allDay": true,
+"start": "2027-01-23",
+"end": "2027-01-24"
+},
+{
 "title": "Cell Group Fellowship (구역모임)",
 "location": "",
 "allDay": true,
@@ -40,7 +103,56 @@
 "end": "2027-01-25"
 },
 {
+"title": "LV-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-24",
+"end": "2027-01-25"
+},
+{
+"title": "SUN-P JOEL",
+"location": "",
+"allDay": true,
+"start": "2027-01-24",
+"end": "2027-01-25"
+},
+{
+"title": "BIBLE STUDY",
+"location": "",
+"allDay": true,
+"start": "2027-01-28",
+"end": "2027-01-29"
+},
+{
+"title": "YA-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-30",
+"end": "2027-01-31"
+},
+{
+"title": "SEA-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-01-31",
+"end": "2027-02-01"
+},
+{
+"title": "SUN-E JONAS",
+"location": "",
+"allDay": true,
+"start": "2027-01-31",
+"end": "2027-02-01"
+},
+{
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
+"location": "",
+"allDay": true,
+"start": "2027-02-07",
+"end": "2027-02-08"
+},
+{
+"title": "SUN-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-02-07",
@@ -55,6 +167,13 @@
 },
 {
 "title": "Executive Meeting (임원모임)",
+"location": "",
+"allDay": true,
+"start": "2027-02-14",
+"end": "2027-02-15"
+},
+{
+"title": "SUN-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-02-14",
@@ -82,6 +201,20 @@
 "end": "2027-02-22"
 },
 {
+"title": "LV-E JONAS",
+"location": "",
+"allDay": true,
+"start": "2027-02-21",
+"end": "2027-02-22"
+},
+{
+"title": "SUN-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-02-21",
+"end": "2027-02-22"
+},
+{
 "title": "San frac ch building enter celemony",
 "location": "",
 "allDay": true,
@@ -103,6 +236,20 @@
 "end": "2027-03-01"
 },
 {
+"title": "COR-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-02-28",
+"end": "2027-03-01"
+},
+{
+"title": "SUN-E JONAS",
+"location": "",
+"allDay": true,
+"start": "2027-02-28",
+"end": "2027-03-01"
+},
+{
 "title": "수요 논의",
 "location": "",
 "allDay": true,
@@ -117,7 +264,21 @@
 "end": "2027-03-08"
 },
 {
+"title": "SUN-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-03-07",
+"end": "2027-03-08"
+},
+{
 "title": "Executive Meeting (임원모임)",
+"location": "",
+"allDay": true,
+"start": "2027-03-14",
+"end": "2027-03-15"
+},
+{
+"title": "SUN-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-03-14",
@@ -145,6 +306,13 @@
 "end": "2027-03-22"
 },
 {
+"title": "SUN-P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-03-21",
+"end": "2027-03-22"
+},
+{
 "title": "teacher retreat",
 "location": "",
 "allDay": true,
@@ -153,6 +321,13 @@
 },
 {
 "title": "Cell Group Fellowship (구역모임)",
+"location": "",
+"allDay": true,
+"start": "2027-03-28",
+"end": "2027-03-29"
+},
+{
+"title": "SUN-E JONAS",
 "location": "",
 "allDay": true,
 "start": "2027-03-28",
