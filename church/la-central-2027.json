@@ -2,7 +2,7 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-09T05:53:14Z",
+"updated": "2026-12-09T21:13:24Z",
 "events": [
 {
 "title": "YA-JO",
@@ -355,6 +355,13 @@
 "end": "2027-04-12"
 },
 {
+"title": "SAN ANTONIO - P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-04-12",
+"end": "2027-04-17"
+},
+{
 "title": "All Together Fellowship (모두회)",
 "location": "",
 "allDay": true,
@@ -600,18 +607,18 @@
 "end": "2027-09-27"
 },
 {
+"title": "MICHIGAN - P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-09-27",
+"end": "2027-10-02"
+},
+{
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
 "location": "",
 "allDay": true,
 "start": "2027-10-03",
 "end": "2027-10-04"
-},
-{
-"title": "New jergey seminar- E Jonas",
-"location": "",
-"allDay": true,
-"start": "2027-10-04",
-"end": "2027-10-11"
 },
 {
 "title": "Executive Meeting (임원모임)",
@@ -640,6 +647,13 @@
 "allDay": true,
 "start": "2027-10-17",
 "end": "2027-10-18"
+},
+{
+"title": "NEW YORK - P SHIN",
+"location": "",
+"allDay": true,
+"start": "2027-10-18",
+"end": "2027-10-23"
 },
 {
 "title": "Cell Group Fellowship (구역모임)",
