@@ -2,7 +2,7 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-10T09:46:21Z",
+"updated": "2026-12-12T14:52:53Z",
 "events": [
 {
 "title": "YA-JO",
@@ -500,13 +500,6 @@
 "allDay": true,
 "start": "2027-07-12",
 "end": "2027-07-17"
-},
-{
-"title": "Guatemala mission",
-"location": "",
-"allDay": true,
-"start": "2027-07-12",
-"end": "2027-07-21"
 },
 {
 "title": "All Together Fellowship (모두회)",
