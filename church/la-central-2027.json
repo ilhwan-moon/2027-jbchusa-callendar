@@ -2,17 +2,10 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-17T06:04:50Z",
+"updated": "2026-12-17T13:18:02Z",
 "events": [
 {
 "title": "YA-JO",
-"location": "",
-"allDay": true,
-"start": "2027-01-02",
-"end": "2027-01-03"
-},
-{
-"title": "봉사회전체식사",
 "location": "",
 "allDay": true,
 "start": "2027-01-02",
@@ -59,13 +52,6 @@
 "allDay": true,
 "start": "2027-01-10",
 "end": "2027-01-11"
-},
-{
-"title": "Grand bible seminar / k-Shin/spa-jon/eng-E shin jong Keun>",
-"location": "",
-"allDay": true,
-"start": "2027-01-11",
-"end": "2027-01-17"
 },
 {
 "title": "All Together Fellowship (모두회)",
@@ -159,13 +145,6 @@
 "end": "2027-02-08"
 },
 {
-"title": "WCC leader retreat(fr thur night to sat morn)",
-"location": "",
-"allDay": true,
-"start": "2027-02-11",
-"end": "2027-02-14"
-},
-{
 "title": "Executive Meeting (임원모임)",
 "location": "",
 "allDay": true,
@@ -220,13 +199,6 @@
 "allDay": true,
 "start": "2027-02-22",
 "end": "2027-02-23"
-},
-{
-"title": "pastor retreat(san fran)  // mon-celemony of Ch building)",
-"location": "",
-"allDay": true,
-"start": "2027-02-22",
-"end": "2027-02-27"
 },
 {
 "title": "미주 전체 청년임원수련회",
@@ -355,13 +327,6 @@
 "end": "2027-04-12"
 },
 {
-"title": "SAN ANTONIO - P SHIN",
-"location": "",
-"allDay": true,
-"start": "2027-04-12",
-"end": "2027-04-17"
-},
-{
 "title": "All Together Fellowship (모두회)",
 "location": "",
 "allDay": true,
@@ -404,13 +369,6 @@
 "end": "2027-05-10"
 },
 {
-"title": "pastor retreat (KRC)",
-"location": "",
-"allDay": true,
-"start": "2027-05-10",
-"end": "2027-05-14"
-},
-{
 "title": "하계준비봉사",
 "location": "",
 "allDay": true,
@@ -437,13 +395,6 @@
 "allDay": true,
 "start": "2027-05-23",
 "end": "2027-05-24"
-},
-{
-"title": "Summer retreat west coast (santiago)",
-"location": "",
-"allDay": true,
-"start": "2027-05-29",
-"end": "2027-06-01"
 },
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
@@ -474,13 +425,6 @@
 "end": "2027-06-28"
 },
 {
-"title": "west youth camp",
-"location": "",
-"allDay": true,
-"start": "2027-07-01",
-"end": "2027-07-04"
-},
-{
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
 "location": "",
 "allDay": true,
@@ -493,13 +437,6 @@
 "allDay": true,
 "start": "2027-07-11",
 "end": "2027-07-12"
-},
-{
-"title": "Group seminar eng, spa",
-"location": "",
-"allDay": true,
-"start": "2027-07-12",
-"end": "2027-07-17"
 },
 {
 "title": "All Together Fellowship (모두회)",
@@ -537,25 +474,11 @@
 "end": "2027-08-16"
 },
 {
-"title": "Grand bible seminar<kor P chulmin/eng-E Yang/spa-Ez>",
-"location": "",
-"allDay": true,
-"start": "2027-08-16",
-"end": "2027-08-23"
-},
-{
 "title": "Cell Group Fellowship (구역모임)",
 "location": "",
 "allDay": true,
 "start": "2027-08-22",
 "end": "2027-08-23"
-},
-{
-"title": "West YA retreat",
-"location": "",
-"allDay": true,
-"start": "2027-09-04",
-"end": "2027-09-07"
 },
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
@@ -579,13 +502,6 @@
 "end": "2027-09-20"
 },
 {
-"title": "Group seminar spa, eng / kor-morning",
-"location": "",
-"allDay": true,
-"start": "2027-09-20",
-"end": "2027-09-25"
-},
-{
 "title": "서부봉사회수련회",
 "location": "",
 "allDay": true,
@@ -598,13 +514,6 @@
 "allDay": true,
 "start": "2027-09-26",
 "end": "2027-09-27"
-},
-{
-"title": "MICHIGAN - P SHIN",
-"location": "",
-"allDay": true,
-"start": "2027-09-27",
-"end": "2027-10-02"
 },
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
@@ -621,13 +530,6 @@
 "end": "2027-10-11"
 },
 {
-"title": "pastor retreat (KRC)",
-"location": "",
-"allDay": true,
-"start": "2027-10-11",
-"end": "2027-10-15"
-},
-{
 "title": "서부연합모임(LA)",
 "location": "",
 "allDay": true,
@@ -642,13 +544,6 @@
 "end": "2027-10-18"
 },
 {
-"title": "NEW YORK - P SHIN",
-"location": "",
-"allDay": true,
-"start": "2027-10-18",
-"end": "2027-10-23"
-},
-{
 "title": "Cell Group Fellowship (구역모임)",
 "location": "",
 "allDay": true,
@@ -661,13 +556,6 @@
 "allDay": true,
 "start": "2027-10-24",
 "end": "2027-10-25"
-},
-{
-"title": "Grand bible seminar<kor P Seong yeol Kim/eng-TBA/spa-P Joel>",
-"location": "",
-"allDay": true,
-"start": "2027-10-25",
-"end": "2027-11-01"
 },
 {
 "title": "Language-Specific Fathers/Mothers Fellowship (언어권별 회별모임)",
@@ -705,13 +593,6 @@
 "end": "2027-11-22"
 },
 {
-"title": "WINTER RETREAT (CCC)",
-"location": "",
-"allDay": true,
-"start": "2027-11-26",
-"end": "2027-11-29"
-},
-{
 "title": "Cell Group Fellowship (구역모임)",
 "location": "",
 "allDay": true,
@@ -733,25 +614,11 @@
 "end": "2027-12-13"
 },
 {
-"title": "Group seminar <eng, spa>",
-"location": "",
-"allDay": true,
-"start": "2027-12-13",
-"end": "2027-12-17"
-},
-{
 "title": "All Together Fellowship (모두회)",
 "location": "",
 "allDay": true,
 "start": "2027-12-19",
 "end": "2027-12-20"
-},
-{
-"title": "서부전도인 부부수련회",
-"location": "",
-"allDay": true,
-"start": "2027-12-20",
-"end": "2027-12-22"
 },
 {
 "title": "Cell Group Fellowship (구역모임)",
