@@ -2,8 +2,15 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-19T05:22:26Z",
+"updated": "2026-12-19T12:22:27Z",
 "events": [
+{
+"title": "Father's group",
+"location": "",
+"allDay": true,
+"start": "2027-01-02",
+"end": "2027-01-03"
+},
 {
 "title": "YA-JO",
 "location": "",
@@ -26,11 +33,39 @@
 "end": "2027-01-04"
 },
 {
-"title": "BIBLE STUDY",
+"title": "Mother's group staff-P Shin",
+"location": "",
+"allDay": true,
+"start": "2027-01-05",
+"end": "2027-01-06"
+},
+{
+"title": "YA BIBLE STUDY",
 "location": "",
 "allDay": true,
 "start": "2027-01-07",
 "end": "2027-01-08"
+},
+{
+"title": "11구역모임",
+"location": "",
+"allDay": true,
+"start": "2027-01-08",
+"end": "2027-01-09"
+},
+{
+"title": "12,13구역 모임",
+"location": "",
+"allDay": true,
+"start": "2027-01-09",
+"end": "2027-01-10"
+},
+{
+"title": "Latino all together",
+"location": "",
+"allDay": true,
+"start": "2027-01-09",
+"end": "2027-01-10"
 },
 {
 "title": "YA-P SHIN",
@@ -82,7 +117,7 @@
 "end": "2027-01-20"
 },
 {
-"title": "BIBLE STUDY",
+"title": "YA BIBLE STUDY",
 "location": "",
 "allDay": true,
 "start": "2027-01-21",
@@ -124,7 +159,14 @@
 "end": "2027-01-25"
 },
 {
-"title": "BIBLE STUDY",
+"title": "Bible study",
+"location": "",
+"allDay": true,
+"start": "2027-01-26",
+"end": "2027-01-27"
+},
+{
+"title": "YA BIBLE STUDY",
 "location": "",
 "allDay": true,
 "start": "2027-01-28",
