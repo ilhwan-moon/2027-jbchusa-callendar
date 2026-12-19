@@ -2,7 +2,7 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-17T13:18:02Z",
+"updated": "2026-12-19T05:22:26Z",
 "events": [
 {
 "title": "YA-JO",
@@ -54,6 +54,13 @@
 "end": "2027-01-11"
 },
 {
+"title": "GRAND BIBLE SEMINAR - P SHIN(E JONG SHIN)",
+"location": "",
+"allDay": true,
+"start": "2027-01-11",
+"end": "2027-01-17"
+},
+{
 "title": "All Together Fellowship (모두회)",
 "location": "",
 "allDay": true,
@@ -68,11 +75,25 @@
 "end": "2027-01-18"
 },
 {
+"title": "개강 Bible study",
+"location": "",
+"allDay": true,
+"start": "2027-01-19",
+"end": "2027-01-20"
+},
+{
 "title": "BIBLE STUDY",
 "location": "",
 "allDay": true,
 "start": "2027-01-21",
 "end": "2027-01-22"
+},
+{
+"title": "Mother’s Group",
+"location": "",
+"allDay": true,
+"start": "2027-01-23",
+"end": "2027-01-24"
 },
 {
 "title": "YA-JO",
@@ -110,7 +131,7 @@
 "end": "2027-01-29"
 },
 {
-"title": "YA-P SHIN",
+"title": "YA-JO",
 "location": "",
 "allDay": true,
 "start": "2027-01-30",
