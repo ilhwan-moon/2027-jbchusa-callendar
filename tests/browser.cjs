@@ -2,6 +2,8 @@
 const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const checkChurch = require('./church-ui.cjs');
+// Independent LA month boundaries in Node, while the simulated device is in Seoul.
+process.env.TZ = 'America/Los_Angeles';
 const url = 'http://127.0.0.1:8765/?lang=ko&m=1';
 
 async function run() {
@@ -45,16 +47,30 @@ async function run() {
         assert((await page.locator('#churchStatus').textContent()).includes('불러오지 못했습니다'));
         console.log(width, 'live source unavailable, error state verified');
       } else {
-        const count = await page.locator('#churchList li:not(.empty)').count();
-        const january = data.events.filter(e => e.allDay ? e.start < '2027-02-01' && e.end > '2027-01-01' :
-          e.start < '2027-02-01T08:00:00.000Z' && (e.end > '2027-01-01T08:00:00.000Z' || e.start >= '2027-01-01T08:00:00.000Z'));
-        assert.equal(count, january.length);
-        const titles = await page.locator('#churchList li:not(.empty) b').allTextContents();
-        // Avoid any event content in public assertion errors.
-        assert(JSON.stringify(titles.sort()) === JSON.stringify(january.map(e => e.title).sort()), 'January titles differ');
         assert((await page.locator('#churchStatus').textContent()).includes('기준'));
-        console.log('::notice::Chrome ' + width + 'px — public feed ' + data.events.length +
-          ' events in 2027, January ' + count + ' rows matched (count and titles), stored church restored');
+        const counts = [];
+        const covered = new Set();
+        for (let m = 1; m <= 12; m++) {
+          await page.locator('#strip [data-m="' + m + '"]').click();
+          const first = +new Date(2027, m - 1, 1);
+          const next = +new Date(2027, m, 1);
+          const expected = data.events.filter(e => {
+            const time = value => Date.parse(e.allDay ? value + 'T00:00:00' : value);
+            const start = time(e.start), end = time(e.end);
+            return start < next && (end > first || start >= first);
+          });
+          expected.forEach(e => covered.add(e));
+          const titles = await page.locator('#churchList li:not(.empty) b').allTextContents();
+          assert.equal(titles.length, expected.length);
+          assert.equal(await page.locator('#churchList li.empty').count(), expected.length ? 0 : 1);
+          // Avoid any event content in public assertion errors.
+          assert(JSON.stringify(titles.sort()) === JSON.stringify(expected.map(e => e.title).sort()), 'Month ' + m + ' titles differ');
+          counts.push(titles.length);
+        }
+        assert.equal(covered.size, data.events.length);
+        console.log('::notice::Chrome ' + width + 'px — public feed ' + covered.size +
+          ' events in 2027, all 12 months matched (counts and titles), January ' + counts[0] +
+          ', December ' + counts[11] + ', stored church restored');
       }
       assert.deepEqual(errors, []);
       await page.close();
