@@ -1,0 +1,42 @@
+name: 교회 달력 읽기 전용 검증
+on:
+  push:
+    branches: ['codex/**', 'claude/**']
+    paths: ['data.js', 'app.js', 'sw.js', 'scripts/church_ics.py', 'tests/**', '.github/workflows/check-church.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install icalendar recurring-ical-events
+      - run: python -B -m unittest discover -s tests -v
+      - name: 공개 피드 조회 (검증용 작업 폴더에서만 생성)
+        run: python -B scripts/church_ics.py
+      - name: Chrome 모바일 및 PC
+        run: |
+          npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.51.1
+          python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calendar-fixtures
+          path: |
+            settings-*.png
+            calendar-*.png
+          retention-days: 3
+      - name: 공개 접근 확인
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          data = json.loads(pathlib.Path('church/la-corona-2027.json').read_text())
+          if 'error' in data:
+              raise SystemExit('Anonymous public calendar unavailable')
+          PY

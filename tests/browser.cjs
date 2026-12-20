@@ -1,0 +1,56 @@
+// Run from the project root with a local static server on port 8765.
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+const checkChurch = require('./church-ui.cjs');
+const url = 'http://127.0.0.1:8765/?lang=ko&m=1';
+
+async function run() {
+  const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
+  try {
+    for (const width of [390, 1440]) {
+      const mobile = width === 390;
+      const page = await browser.newPage({
+        viewport: { width, height: mobile ? 844 : 900 }, isMobile: mobile,
+        hasTouch: mobile, timezoneId: 'Asia/Seoul'
+      });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.name));
+      await page.goto(url);
+      await page.locator('#setDialog[open]').waitFor();
+      const button = page.locator('[data-church="la-corona"]');
+      assert.equal(await button.textContent(), '코로나교회');
+      await button.scrollIntoViewIfNeeded();
+      await page.locator('#setDialog').screenshot({ path: 'settings-' + width + '.png' });
+      await page.locator('#setDone').click();
+      await page.evaluate(checkChurch);
+      await page.locator('#sec-church').screenshot({ path: 'calendar-' + width + '.png' });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      console.log(width, 'selection, LA dates, empty, failures, response order passed');
+
+      // The server serves the job's freshly generated file. No live titles in logs or screenshots.
+      const result = await page.request.get(url.split('?')[0] + 'church/la-corona-2027.json');
+      assert(result.ok());
+      const data = await result.json();
+      await page.goto(url + '&church=la-central');
+      await page.waitForFunction(() => document.querySelector('#churchStatus').textContent.includes('기준') ||
+        document.querySelector('#churchStatus').textContent.includes('불러오지 못했습니다'));
+      assert((await page.locator('#churchTitle').textContent()).includes('코로나교회'));
+      if (data.error) {
+        assert.equal(await page.locator('#churchList li').count(), 0);
+        assert((await page.locator('#churchStatus').textContent()).includes('불러오지 못했습니다'));
+        console.log(width, 'live source unavailable, error state verified');
+      } else {
+        const count = await page.locator('#churchList li:not(.empty)').count();
+        const january = data.events.filter(e => e.allDay ? e.start < '2027-02-01' && e.end > '2027-01-01' :
+          e.start < '2027-02-01T08:00:00.000Z' && (e.end > '2027-01-01T08:00:00.000Z' || e.start >= '2027-01-01T08:00:00.000Z'));
+        assert.equal(count, january.length);
+        console.log(width, 'live January events', count, 'year total', data.events.length);
+      }
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+run().catch(error => { console.error(error); process.exitCode = 1; });

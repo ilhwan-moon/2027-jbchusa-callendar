@@ -364,13 +364,13 @@
     $('weeks').innerHTML = html;
   }
 
-  /* ── 내 교회 일정 (구글 캘린더 → apps-script 웹앱 → JSON) ── */
-  var church = { list: [], status: '', at: 0 };
+  /* ── 내 교회 일정 (공개 iCal 또는 Apps Script → JSON) ── */
+  var church = { list: [], status: '', at: 0, request: 0 };
   function curChurch() { return (D.CHURCHES || []).filter(function (c) { return c.id === state.church; })[0] || null; }
   function chName(c) { return !c ? '' : typeof c.name === 'string' ? c.name : (c.name[state.lang] || c.name.en); }
   function chApi(c) { return c && (c.api || D.CHURCH_API) || ''; }
   function gcalId(c) {
-    var x = String(c && c.calendar || '');
+    var x = String(c && (c.calendar || c.ical) || '');
     var m = x.match(/[?&](?:src|cid)=([^&]+)/) || x.match(/calendar\/ical\/([^/]+)\//);
     return m ? decodeURIComponent(m[1]) : (x.indexOf('@') > 0 ? x : '');
   }
@@ -383,17 +383,24 @@
   }
   function normChurch(list, tz) {
     tz = tz || 'America/Los_Angeles';
-    // 받은 일정 → { s, e, time, t, loc, allDay } (날짜는 이 기기 시간 기준)
+    // 받은 일정 → { s, e, time, t, loc, allDay } (교회 현지 날짜 기준)
     return (list || []).map(function (x) {
       var allDay = !!x.allDay || /^\d{4}-\d\d-\d\d$/.test(x.start);
       var o = { t: x.title || '', loc: x.location || '', allDay: allDay };
       if (allDay) {
-        o.s = x.start.slice(0, 10);
+        if (new Date(x.start).toISOString().slice(0, 10) !== x.start ||
+            (x.end && (new Date(x.end).toISOString().slice(0, 10) !== x.end || x.end <= x.start))) {
+          throw new Error('Invalid all-day event');
+        }
+        o.s = x.start;
         var eEx = (x.end || x.start).slice(0, 10), last = new Date((dn(eEx) - (x.end ? 1 : 0)) * 864e5).toISOString().slice(0, 10);
         if (last > o.s) o.e = last;
       } else {
         // 시간은 보는 사람의 휴대폰 시간대가 아니라 교회 현지 시간으로 (기본: 미국 서부)
-        var a = parts(new Date(x.start), tz), b = parts(new Date(x.end || x.start), tz);
+        var start = Date.parse(x.start), end = Date.parse(x.end || x.start);
+        if (!isFinite(start) || !isFinite(end) || end < start) throw new Error('Invalid church event');
+        // 종료 시각은 미포함. 자정에 끝난 행사는 다음 날에 중복 표시하지 않는다.
+        var a = parts(new Date(start), tz), b = parts(new Date(end > start ? end - 1 : end), tz);
         o.s = a.d; if (b.d > o.s) o.e = b.d;
         o.time = a.t;
       }
@@ -401,23 +408,35 @@
     }).filter(function (o) { return o.s; }).sort(function (a, b) { return (a.s + (a.time || '')).localeCompare(b.s + (b.time || '')); });
   }
   function loadChurch(force) {
-    var c = curChurch();
-    church.list = []; church.status = '';
+    var c = curChurch(), request = ++church.request;
+    church.list = []; church.status = ''; church.at = 0;
     if (!c) return;
     if (!chApi(c)) { church.status = 'soon'; return; }
-    var key = 'cal_ch_' + c.id, cached = null;
-    try { cached = JSON.parse(store(key) || 'null'); } catch (e) {}
-    if (cached && cached.events) { church.list = cached.events; church.at = cached.at; }
-    if (!force && cached && Date.now() - cached.at < 30 * 60 * 1000) return;
+    // 코로나교회는 공개 여부가 바뀔 수 있어 선택할 때마다 서버의 최신 결과를 확인한다.
+    var fresh = c.id === 'la-corona';
+    var key = 'cal_ch_' + c.id + '_' + Y, cached = null;
+    try { if (!fresh) cached = JSON.parse(store(key) || 'null'); } catch (e) {}
+    if (cached && Array.isArray(cached.events)) {
+      church.list = cached.events; church.at = cached.at;
+      if (!force && Date.now() - cached.fetched < 30 * 60 * 1000) return;
+    }
     if (!church.list.length) church.status = 'loading';
     var api = chApi(c), url = api + (api.indexOf('?') < 0 ? '?' : '&') + 'church=' + encodeURIComponent(c.id) + '&year=' + Y;
-    fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
-      if (state.church !== c.id) return;
-      if (j.notConfigured) { church.list = []; church.status = 'soon'; render(); return; }   // 아직 캘린더 연결 전
-      church.list = normChurch(j.events, c.tz || j.timeZone); church.at = Date.now(); church.status = '';
-      store(key, JSON.stringify({ at: church.at, events: church.list }));
+    fetch(url, fresh ? { cache: 'no-store' } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      if (request !== church.request) return;
+      if (j.error || j.church !== c.id) throw new Error('Invalid church response');
+      if (j.notConfigured) { church.list = []; church.status = 'soon'; render(); return; }
+      if (j.year !== Y || !Array.isArray(j.events)) throw new Error('Invalid church year or events');
+      church.list = normChurch(j.events, c.tz || j.timeZone);
+      church.at = Date.parse(j.updated) || Date.now(); church.status = '';
+      if (!fresh) store(key, JSON.stringify({ at: church.at, fetched: Date.now(), events: church.list }));
       render();
-    }).catch(function () { if (state.church !== c.id) return; if (!church.list.length) church.status = 'err'; render(); });
+    }).catch(function () {
+      if (request !== church.request) return;
+      church.status = 'err';
+      if (fresh) { church.list = []; church.at = 0; }
+      render();
+    });
   }
   function chMonth(m) {
     var a = dn(iso(m, 1)), b = dn(iso(m, new Date(Y, m, 0).getDate()));
@@ -441,7 +460,7 @@
       return '<li><span class="ev-date">' + esc(rangeLabel(e)) + '</span><span class="ev-body"><b>' + esc(e.t) + '</b><small><span class="ch-time">' + esc(chWhen(e)) + '</span>' + (e.loc ? ' · ' + esc(e.loc) : '') + '</small></span></li>';
     }).join('') : (church.status ? '' : '<li class="empty">' + esc(t('churchEmpty')) + '</li>');
     var id = gcalId(c);
-    $('churchSub').hidden = !id;
+    $('churchSub').hidden = !id || church.status === 'err';
     if (id) $('churchSub').href = 'https://calendar.google.com/calendar/u/0/r?cid=' + encodeURIComponent(id);
   }
   function setChurch(id) {
