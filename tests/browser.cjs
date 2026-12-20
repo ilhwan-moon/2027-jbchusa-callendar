@@ -21,11 +21,16 @@ async function run() {
       assert.equal(await button.textContent(), '코로나교회');
       await button.scrollIntoViewIfNeeded();
       await page.locator('#setDialog').screenshot({ path: 'settings-' + width + '.png' });
+      if (mobile) await button.tap();
+      else await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
       await page.locator('#setDone').click();
       await page.evaluate(checkChurch);
       await page.locator('#sec-church').screenshot({ path: 'calendar-' + width + '.png' });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      console.log(width, 'selection, LA dates, empty, failures, response order passed');
+      assert(await page.locator('#sec-church').isVisible());
+      assert(await page.locator('#churchList li').count() === 2);
+      console.log('::notice::Chrome ' + width + 'px — 코로나교회 selected, 2 fixture rows, 23:30 LA, no overflow, empty/error and late responses passed');
 
       // The server serves the job's freshly generated file. No live titles in logs or screenshots.
       const result = await page.request.get(url.split('?')[0] + 'church/la-corona-2027.json');
@@ -44,7 +49,12 @@ async function run() {
         const january = data.events.filter(e => e.allDay ? e.start < '2027-02-01' && e.end > '2027-01-01' :
           e.start < '2027-02-01T08:00:00.000Z' && (e.end > '2027-01-01T08:00:00.000Z' || e.start >= '2027-01-01T08:00:00.000Z'));
         assert.equal(count, january.length);
-        console.log(width, 'live January events', count, 'year total', data.events.length);
+        const titles = await page.locator('#churchList li:not(.empty) b').allTextContents();
+        // Avoid any event content in public assertion errors.
+        assert(JSON.stringify(titles.sort()) === JSON.stringify(january.map(e => e.title).sort()), 'January titles differ');
+        assert((await page.locator('#churchStatus').textContent()).includes('기준'));
+        console.log('::notice::Chrome ' + width + 'px — public feed ' + data.events.length +
+          ' events in 2027, January ' + count + ' rows matched (count and titles), stored church restored');
       }
       assert.deepEqual(errors, []);
       await page.close();

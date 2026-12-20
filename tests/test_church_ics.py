@@ -62,12 +62,14 @@ class CalendarTest(unittest.TestCase):
     def test_failure_isolated_and_recovery(self):
         self.assertEqual([cid for cid, _ in sync.CHURCHES], ['la-central', 'la-corona'])
         self.convert(('old', ['DTSTART;VALUE=DATE:20270101']))
-        with patch('urllib.request.urlopen', side_effect=[feed(), PermissionError(), TimeoutError(), feed()]):
+        with patch('builtins.print'), patch('urllib.request.urlopen', side_effect=[
+            feed(('existing', ['DTSTART;VALUE=DATE:20270101'])), PermissionError(), TimeoutError(), feed()
+        ]):
             sync.sync()
-            self.assertEqual(self.read('la-central')['events'], [])
+            self.assertEqual(self.read('la-central')['events'][0]['title'], 'existing')
             self.assertEqual(self.read()['error'], 'unavailable')
             self.assertNotIn('events', self.read())
             sync.sync()
             self.assertEqual(self.read()['events'], [])
             self.assertNotIn('error', self.read())
-            self.assertEqual(self.read('la-central')['events'], [])
+            self.assertEqual(self.read('la-central')['events'][0]['title'], 'existing')
