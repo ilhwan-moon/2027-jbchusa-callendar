@@ -113,7 +113,8 @@ window.CAL_DATA = {
       // LA 중앙교회 공개 구글 캘린더 → scripts/church_ics.py(GitHub Actions)가 church/la-central-<연도>.json 으로 만들어 둠
       ical: 'laccc0691@gmail.com', api: 'church/la-central-' + 2027 + '.json' },
     { id: 'la', name: 'LA', color: '#2f6fd0', calendar: '' },
-    { id: 'la-corona', name: 'LA Corona', color: '#d9822b', calendar: '' },
+    { id: 'la-corona', ical: 'jbchcorona@gmail.com', api: 'church/la-corona-2027.json',
+      name: { ko: '코로나교회', en: 'LA Corona' }, color: '#d9822b', tz: 'America/Los_Angeles' },
     { id: 'san-francisco', name: 'San Francisco', color: '#b0417a', calendar: '' },
     { id: 'las-vegas', name: 'Las Vegas', color: '#7a5bc4', calendar: '' },
   ],
