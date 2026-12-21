@@ -73,3 +73,13 @@ class CalendarTest(unittest.TestCase):
             self.assertEqual(self.read()['events'], [])
             self.assertNotIn('error', self.read())
             self.assertEqual(self.read('la-central')['events'][0]['title'], 'existing')
+
+    def test_hidden_range_never_reappears(self):
+        for reason in ['CLASS:PRIVATE', 'CLASS:CONFIDENTIAL', 'STATUS:CANCELLED']:
+            with self.subTest(reason=reason):
+                events = self.convert(
+                    ('weekly', ['DTSTART:20270201T120000Z', 'RRULE:FREQ=WEEKLY;COUNT=4']),
+                    ('weekly', ['RECURRENCE-ID;RANGE=THISANDFUTURE:20270208T120000Z',
+                                'DTSTART:20270208T120000Z', reason]),
+                    ('other', ['DTSTART:20270215T120000Z']))
+                self.assertEqual([e['title'] for e in events], ['weekly', 'other'])

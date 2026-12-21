@@ -4,7 +4,9 @@ const assert = require('node:assert/strict');
 const checkChurch = require('./church-ui.cjs');
 // Independent LA month boundaries in Node, while the simulated device is in Seoul.
 process.env.TZ = 'America/Los_Angeles';
-const url = 'http://127.0.0.1:8765/?lang=ko&m=1';
+const url = (process.argv.includes('--live')
+  ? 'https://ilhwan-moon.github.io/2027-jbchusa-callendar/'
+  : 'http://127.0.0.1:8765/') + '?lang=ko&m=1';
 
 async function run() {
   const browser = await chromium.launch({ channel: 'chrome', chromiumSandbox: true });
@@ -42,6 +44,11 @@ async function run() {
       await page.waitForFunction(() => document.querySelector('#churchStatus').textContent.includes('기준') ||
         document.querySelector('#churchStatus').textContent.includes('불러오지 못했습니다'));
       assert((await page.locator('#churchTitle').textContent()).includes('코로나교회'));
+      if (process.argv.includes('--live')) {
+        assert(!data.error && data.year === 2027 && data.church === 'la-corona');
+        const app = await page.request.get(new URL('app.js', url).href);
+        assert(app.ok() && (await app.body()).equals(require('node:fs').readFileSync('app.js')), 'Deployed app.js differs');
+      }
       if (data.error) {
         assert.equal(await page.locator('#churchList li').count(), 0);
         assert((await page.locator('#churchStatus').textContent()).includes('불러오지 못했습니다'));

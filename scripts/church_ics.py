@@ -29,9 +29,28 @@ def one(cid, cal_id):
     for event in cal.walk('VEVENT'):
         if 'DTSTART' not in event and 'RECURRENCE-ID' in event and not publishable(event):
             event['DTSTART'] = event['RECURRENCE-ID']
+    # Some providers leave subsequent UTC occurrences public after a range override.
+    # Check the original slot too, including moved occurrences and floating dates.
+    def instant(value):
+        if not isinstance(value, dt.datetime):
+            value = dt.datetime.combine(value, dt.time())
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=zone)
+        return value.astimezone(dt.timezone.utc)
+
+    blocked_from = {}
+    for event in cal.walk('VEVENT'):
+        rid = event.get('RECURRENCE-ID')
+        if rid is not None and not publishable(event) and str(rid.params.get('RANGE', '')).upper() == 'THISANDFUTURE':
+            uid = str(event.get('UID'))
+            cutoff = instant(rid.dt)
+            blocked_from[uid] = min(cutoff, blocked_from.get(uid, cutoff))
     events = []
     for ev in recurring_ical_events.of(cal).between(first, limit):
         if str(ev.get('UID')) in hidden or not publishable(ev):
+            continue
+        cutoff = blocked_from.get(str(ev.get('UID')))
+        if cutoff is not None and instant(ev.get('RECURRENCE-ID', ev['DTSTART']).dt) >= cutoff:
             continue
         s, e = ev['DTSTART'].dt, ev.get('DTEND').dt if ev.get('DTEND') else None
         all_day = not isinstance(s, dt.datetime)

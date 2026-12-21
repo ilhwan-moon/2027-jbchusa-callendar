@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install icalendar recurring-ical-events
@@ -22,4 +23,4 @@ jobs:
           git add church
           if git diff --cached --quiet; then echo '바뀐 것 없음'; exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898299+github-actions[bot]@users.noreply.github.com' commit -m '교회 일정 갱신'
-          git push origin HEAD:main HEAD:gh-pages   # 사이트는 gh-pages 에서 게시됨
+          git push --atomic origin HEAD:main HEAD:gh-pages   # 사이트는 gh-pages 에서 게시됨
