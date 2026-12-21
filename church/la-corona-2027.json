@@ -1,0 +1,176 @@
+{
+"church": "la-corona",
+"year": 2027,
+"timeZone": "America/Los_Angeles",
+"events": [
+{
+"title": "WC Officers Retreat @ AMC",
+"location": "",
+"allDay": true,
+"start": "2027-02-11",
+"end": "2027-02-14"
+},
+{
+"title": "US Pastors Retreat",
+"location": "",
+"allDay": true,
+"start": "2027-02-22",
+"end": "2027-02-26"
+},
+{
+"title": "San Francisco Church Inauguration",
+"location": "",
+"allDay": true,
+"start": "2027-02-24",
+"end": "2027-02-25"
+},
+{
+"title": "US YA Officers Retreat",
+"location": "",
+"allDay": true,
+"start": "2027-02-25",
+"end": "2027-02-28"
+},
+{
+"title": "Corona Bible Seminar (P. Kim song-yeol)",
+"location": "",
+"allDay": true,
+"start": "2027-03-08",
+"end": "2027-03-15"
+},
+{
+"title": "West Joint Vegas",
+"location": "",
+"allDay": true,
+"start": "2027-03-19",
+"end": "2027-03-20"
+},
+{
+"title": "Teachers Retreat AMC",
+"location": "",
+"allDay": true,
+"start": "2027-03-26",
+"end": "2027-03-28"
+},
+{
+"title": "Corona Outdoor Fellowship",
+"location": "",
+"allDay": true,
+"start": "2027-04-17",
+"end": "2027-04-18"
+},
+{
+"title": "US Pastors Retreat Kentucky Retreat Ctr",
+"location": "",
+"allDay": true,
+"start": "2027-05-10",
+"end": "2027-05-14"
+},
+{
+"title": "Summer Retreat Prep",
+"location": "",
+"allDay": true,
+"start": "2027-05-15",
+"end": "2027-05-16"
+},
+{
+"title": "Summer Retreat Prep",
+"location": "",
+"allDay": true,
+"start": "2027-05-22",
+"end": "2027-05-23"
+},
+{
+"title": "WC Summer Retreat TBD",
+"location": "",
+"allDay": true,
+"start": "2027-05-29",
+"end": "2027-06-01"
+},
+{
+"title": "WC Youth Camp @ AMC",
+"location": "",
+"allDay": true,
+"start": "2027-07-01",
+"end": "2027-07-04"
+},
+{
+"title": "Orlando Spanish Bible Seminar (P. Joel Park)",
+"location": "",
+"allDay": true,
+"start": "2027-07-12",
+"end": "2027-07-19"
+},
+{
+"title": "Corona Sp/Ch (P. Park)",
+"location": "",
+"allDay": true,
+"start": "2027-07-26",
+"end": "2027-07-30"
+},
+{
+"title": "WCYA Retreat TBD",
+"location": "",
+"allDay": true,
+"start": "2027-09-04",
+"end": "2027-09-07"
+},
+{
+"title": "SoCal Korean Fathers Retreat",
+"location": "",
+"allDay": true,
+"start": "2027-09-24",
+"end": "2027-09-26"
+},
+{
+"title": "Corona Bible Seminar (P. Park Chong Kyung)",
+"location": "",
+"allDay": true,
+"start": "2027-10-04",
+"end": "2027-10-11"
+},
+{
+"title": "US Pastors Retreat Kentucky Retreat Ctr",
+"location": "",
+"allDay": true,
+"start": "2027-10-11",
+"end": "2027-10-15"
+},
+{
+"title": "West Joint (LA)",
+"location": "",
+"allDay": true,
+"start": "2027-10-16",
+"end": "2027-10-17"
+},
+{
+"title": "LA Central Spanish (P. Park)",
+"location": "",
+"allDay": true,
+"start": "2027-10-25",
+"end": "2027-10-30"
+},
+{
+"title": "Winter Retreat Prep (Cor)",
+"location": "",
+"allDay": true,
+"start": "2027-11-07",
+"end": "2027-11-08"
+},
+{
+"title": "West Coast Winter Retreat @ AMC",
+"location": "",
+"allDay": true,
+"start": "2027-11-26",
+"end": "2027-11-29"
+},
+{
+"title": "West Pastors Couples Retreat",
+"location": "",
+"allDay": true,
+"start": "2027-12-20",
+"end": "2027-12-22"
+}
+],
+"updated": "2026-12-21T06:01:57Z"
+}
