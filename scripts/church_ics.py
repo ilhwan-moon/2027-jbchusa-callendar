@@ -19,7 +19,8 @@ def one(cid, cal_id):
     if cal.name != 'VCALENDAR' or cal.get('METHOD') == 'CANCEL':
         raise ValueError('Invalid calendar')
     tz = 'America/Los_Angeles' if cid == 'la-corona' else str(cal.get('X-WR-TIMEZONE') or 'America/Los_Angeles')
-    cal['X-WR-TIMEZONE'] = tz
+    # Preserve UTC recurrence slots across DST. Only floating values need the local zone.
+    cal.pop('X-WR-TIMEZONE', None)
     zone = ZoneInfo(tz)
     first = dt.datetime(YEAR, 1, 1, tzinfo=zone)
     limit = first.replace(year=YEAR + 1)
@@ -29,9 +30,28 @@ def one(cid, cal_id):
     for event in cal.walk('VEVENT'):
         if 'DTSTART' not in event and 'RECURRENCE-ID' in event and not publishable(event):
             event['DTSTART'] = event['RECURRENCE-ID']
+    # Some providers leave subsequent UTC occurrences public after a range override.
+    # Check the original slot too, including moved occurrences and floating dates.
+    def instant(value):
+        if not isinstance(value, dt.datetime):
+            value = dt.datetime.combine(value, dt.time())
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=zone)
+        return value.astimezone(dt.timezone.utc)
+
+    blocked_from = {}
+    for event in cal.walk('VEVENT'):
+        rid = event.get('RECURRENCE-ID')
+        if rid is not None and not publishable(event) and str(rid.params.get('RANGE', '')).upper() == 'THISANDFUTURE':
+            uid = str(event.get('UID'))
+            cutoff = instant(rid.dt)
+            blocked_from[uid] = min(cutoff, blocked_from.get(uid, cutoff))
     events = []
     for ev in recurring_ical_events.of(cal).between(first, limit):
         if str(ev.get('UID')) in hidden or not publishable(ev):
+            continue
+        cutoff = blocked_from.get(str(ev.get('UID')))
+        if cutoff is not None and instant(ev.get('RECURRENCE-ID', ev['DTSTART']).dt) >= cutoff:
             continue
         s, e = ev['DTSTART'].dt, ev.get('DTEND').dt if ev.get('DTEND') else None
         all_day = not isinstance(s, dt.datetime)
@@ -40,8 +60,8 @@ def one(cid, cal_id):
             st, en = s.isoformat(), e.isoformat()
         else:
             e = e or s
-            st = s.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-            en = e.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            st = instant(s).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            en = instant(e).strftime('%Y-%m-%dT%H:%M:%S.000Z')
         events.append({'title': str(ev.get('SUMMARY', '')).strip(), 'location': str(ev.get('LOCATION', '')).strip(),
                        'allDay': all_day, 'start': st, 'end': en})
     events.sort(key=lambda x: (x['start'], x['title']))

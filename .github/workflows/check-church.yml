@@ -1,5 +1,6 @@
 name: 교회 달력 읽기 전용 검증
 on:
+  workflow_dispatch:
   push:
     branches: ['codex/**', 'claude/**']
     paths: ['data.js', 'app.js', 'sw.js', 'scripts/church_ics.py', 'tests/**', '.github/workflows/check-church.yml']
@@ -25,6 +26,9 @@ jobs:
           npm install --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.51.1
           python -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
           node tests/browser.cjs
+      - name: 운영 달력 12개월 대조
+        if: github.event_name == 'workflow_dispatch'
+        run: node tests/browser.cjs --live
       - uses: actions/upload-artifact@v4
         with:
           name: calendar-fixtures
