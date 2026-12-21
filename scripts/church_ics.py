@@ -19,7 +19,8 @@ def one(cid, cal_id):
     if cal.name != 'VCALENDAR' or cal.get('METHOD') == 'CANCEL':
         raise ValueError('Invalid calendar')
     tz = 'America/Los_Angeles' if cid == 'la-corona' else str(cal.get('X-WR-TIMEZONE') or 'America/Los_Angeles')
-    cal['X-WR-TIMEZONE'] = tz
+    # Preserve UTC recurrence slots across DST. Only floating values need the local zone.
+    cal.pop('X-WR-TIMEZONE', None)
     zone = ZoneInfo(tz)
     first = dt.datetime(YEAR, 1, 1, tzinfo=zone)
     limit = first.replace(year=YEAR + 1)
@@ -59,8 +60,8 @@ def one(cid, cal_id):
             st, en = s.isoformat(), e.isoformat()
         else:
             e = e or s
-            st = s.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
-            en = e.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            st = instant(s).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+            en = instant(e).strftime('%Y-%m-%dT%H:%M:%S.000Z')
         events.append({'title': str(ev.get('SUMMARY', '')).strip(), 'location': str(ev.get('LOCATION', '')).strip(),
                        'allDay': all_day, 'start': st, 'end': en})
     events.sort(key=lambda x: (x['start'], x['title']))

@@ -83,3 +83,11 @@ class CalendarTest(unittest.TestCase):
                                 'DTSTART:20270208T120000Z', reason]),
                     ('other', ['DTSTART:20270215T120000Z']))
                 self.assertEqual([e['title'] for e in events], ['weekly', 'other'])
+
+    def test_utc_remains_utc_across_dst(self):
+        events = self.convert(
+            ('weekly', ['DTSTART:20270312T120000Z', 'RRULE:FREQ=WEEKLY;COUNT=4']),
+            ('weekly', ['RECURRENCE-ID;RANGE=THISANDFUTURE:20270319T120000Z', 'CLASS:PRIVATE']),
+            ('open', ['DTSTART:20270312T130000Z', 'RRULE:FREQ=WEEKLY;COUNT=2']))
+        self.assertEqual([e['start'] for e in events], [
+            '2027-03-12T12:00:00.000Z', '2027-03-12T13:00:00.000Z', '2027-03-19T13:00:00.000Z'])
