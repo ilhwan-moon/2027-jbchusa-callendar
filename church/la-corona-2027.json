@@ -4,7 +4,14 @@
 "timeZone": "America/Los_Angeles",
 "events": [
 {
-"title": "WC Officers Retreat @ AMC",
+"title": "P.HW Choi",
+"location": "",
+"allDay": true,
+"start": "2027-01-24",
+"end": "2027-01-25"
+},
+{
+"title": "WC Officers Retreat @ Central Church",
 "location": "",
 "allDay": true,
 "start": "2027-02-11",
@@ -32,6 +39,13 @@
 "end": "2027-02-28"
 },
 {
+"title": "P. MC Shin",
+"location": "",
+"allDay": true,
+"start": "2027-02-28",
+"end": "2027-03-01"
+},
+{
 "title": "Corona Bible Seminar (P. Kim song-yeol)",
 "location": "",
 "allDay": true,
@@ -46,7 +60,14 @@
 "end": "2027-03-20"
 },
 {
-"title": "Teachers Retreat AMC",
+"title": "P. SY Kim",
+"location": "",
+"allDay": true,
+"start": "2027-03-21",
+"end": "2027-03-22"
+},
+{
+"title": "Teachers Retreat @ Central Church",
 "location": "",
 "allDay": true,
 "start": "2027-03-26",
@@ -88,7 +109,7 @@
 "end": "2027-06-01"
 },
 {
-"title": "WC Youth Camp @ AMC",
+"title": "WC Youth Camp @ Central Church",
 "location": "",
 "allDay": true,
 "start": "2027-07-01",
@@ -158,7 +179,7 @@
 "end": "2027-11-08"
 },
 {
-"title": "West Coast Winter Retreat @ AMC",
+"title": "WC Winter Retreat @ Central Church",
 "location": "",
 "allDay": true,
 "start": "2027-11-26",
@@ -172,5 +193,5 @@
 "end": "2027-12-22"
 }
 ],
-"updated": "2026-12-21T06:01:57Z"
+"updated": "2026-12-22T02:42:26Z"
 }

@@ -2,7 +2,6 @@
 "church": "la-central",
 "year": 2027,
 "timeZone": "America/Los_Angeles",
-"updated": "2026-12-19T12:22:27Z",
 "events": [
 {
 "title": "Father's group",
@@ -89,7 +88,7 @@
 "end": "2027-01-11"
 },
 {
-"title": "GRAND BIBLE SEMINAR - P SHIN(E JONG SHIN)",
+"title": "GRAND BIBLE SEMINAR - P Min Shin[E JONG SHIN(eng)]",
 "location": "",
 "allDay": true,
 "start": "2027-01-11",
@@ -136,13 +135,6 @@
 "allDay": true,
 "start": "2027-01-23",
 "end": "2027-01-24"
-},
-{
-"title": "Cell Group Fellowship (구역모임)",
-"location": "",
-"allDay": true,
-"start": "2027-01-24",
-"end": "2027-01-25"
 },
 {
 "title": "LV-P SHIN",
@@ -318,13 +310,6 @@
 "allDay": true,
 "start": "2027-03-14",
 "end": "2027-03-15"
-},
-{
-"title": "Small group seminar <3 language>",
-"location": "",
-"allDay": true,
-"start": "2027-03-15",
-"end": "2027-03-19"
 },
 {
 "title": "서부연합모임(LV)",
@@ -690,5 +675,6 @@
 "start": "2027-12-26",
 "end": "2027-12-27"
 }
-]
+],
+"updated": "2026-12-22T02:42:26Z"
 }
