@@ -46,21 +46,21 @@
 "end": "2027-01-08"
 },
 {
-"title": "11구역모임",
+"title": "11구역모임-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-01-08",
 "end": "2027-01-09"
 },
 {
-"title": "12,13구역 모임",
+"title": "12,13구역 모임-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-01-09",
 "end": "2027-01-10"
 },
 {
-"title": "Latino all together",
+"title": "Latino all together-E JO",
 "location": "",
 "allDay": true,
 "start": "2027-01-09",
@@ -109,7 +109,7 @@
 "end": "2027-01-18"
 },
 {
-"title": "개강 Bible study",
+"title": "개강 Bible study-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-01-19",
@@ -151,7 +151,7 @@
 "end": "2027-01-25"
 },
 {
-"title": "Bible study",
+"title": "Bible study-P SHIN",
 "location": "",
 "allDay": true,
 "start": "2027-01-26",
@@ -676,5 +676,5 @@
 "end": "2027-12-27"
 }
 ],
-"updated": "2026-12-22T02:42:26Z"
+"updated": "2026-12-22T19:24:30Z"
 }
