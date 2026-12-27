@@ -53,18 +53,18 @@
 "end": "2027-03-15"
 },
 {
+"title": "P. SY Kim",
+"location": "",
+"allDay": true,
+"start": "2027-03-14",
+"end": "2027-03-15"
+},
+{
 "title": "West Joint Vegas",
 "location": "",
 "allDay": true,
 "start": "2027-03-19",
 "end": "2027-03-20"
-},
-{
-"title": "P. SY Kim",
-"location": "",
-"allDay": true,
-"start": "2027-03-21",
-"end": "2027-03-22"
 },
 {
 "title": "Teachers Retreat @ Central Church",
@@ -193,5 +193,5 @@
 "end": "2027-12-22"
 }
 ],
-"updated": "2026-12-22T02:42:26Z"
+"updated": "2026-12-27T13:28:33Z"
 }
