@@ -46,14 +46,14 @@
 "end": "2027-01-08"
 },
 {
-"title": "11구역모임-P SHIN",
+"title": "KR 11(P SHIN)-D Thomas Shin",
 "location": "",
 "allDay": true,
 "start": "2027-01-08",
 "end": "2027-01-09"
 },
 {
-"title": "12,13구역 모임-P SHIN",
+"title": "KR 12/13 (P SHIN)-D Cris Lee/B Pedro Jeong",
 "location": "",
 "allDay": true,
 "start": "2027-01-09",
@@ -676,5 +676,5 @@
 "end": "2027-12-27"
 }
 ],
-"updated": "2026-12-22T19:24:30Z"
+"updated": "2026-12-27T19:51:05Z"
 }
