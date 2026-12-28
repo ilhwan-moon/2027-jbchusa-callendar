@@ -4,6 +4,13 @@
 "timeZone": "America/Los_Angeles",
 "events": [
 {
+"title": "Spanish Bible Seminar (P. Joel Park)",
+"location": "",
+"allDay": true,
+"start": "2027-01-18",
+"end": "2027-01-23"
+},
+{
 "title": "P.HW Choi",
 "location": "",
 "allDay": true,
@@ -193,5 +200,5 @@
 "end": "2027-12-22"
 }
 ],
-"updated": "2026-12-27T13:28:33Z"
+"updated": "2026-12-28T01:15:58Z"
 }
