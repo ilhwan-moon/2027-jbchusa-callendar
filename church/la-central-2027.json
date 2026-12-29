@@ -200,6 +200,13 @@
 "end": "2027-02-08"
 },
 {
+"title": "서부권역 임원수련회",
+"location": "",
+"allDay": true,
+"start": "2027-02-11",
+"end": "2027-02-14"
+},
+{
 "title": "Executive Meeting (임원모임)",
 "location": "",
 "allDay": true,
@@ -256,11 +263,18 @@
 "end": "2027-02-23"
 },
 {
+"title": "미주전도인 수련회",
+"location": "",
+"allDay": true,
+"start": "2027-02-22",
+"end": "2027-02-26"
+},
+{
 "title": "미주 전체 청년임원수련회",
 "location": "",
 "allDay": true,
 "start": "2027-02-26",
-"end": "2027-03-01"
+"end": "2027-02-28"
 },
 {
 "title": "COR-P SHIN",
@@ -676,5 +690,5 @@
 "end": "2027-12-27"
 }
 ],
-"updated": "2026-12-27T19:51:05Z"
+"updated": "2026-12-29T23:44:13Z"
 }
